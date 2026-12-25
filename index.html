@@ -15,7 +15,7 @@
 button,input,textarea{font:inherit}button{cursor:pointer;color:inherit;transition:transform .16s,filter .16s}button:active{transform:scale(.96)}
 .app{max-width:1050px;margin:auto;padding:20px 17px calc(100px + env(safe-area-inset-bottom))}
 header{display:flex;justify-content:space-between;align-items:center;margin:3px 0 27px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:2.5px}
-.mark{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#7186ff,#3948bf);display:grid;place-items:center;box-shadow:0 8px 30px #536dfe55;font:italic 900 34px Georgia,serif}
+.mark{width:43px;height:43px;border-radius:15px;background:radial-gradient(circle at 75% 15%,#2a2b66,#090b19);display:grid;place-items:center;box-shadow:0 8px 30px #536dfe55;font:italic 900 34px Georgia,serif}
 .avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#536dfe,#9579ff);font-weight:900}
 .page{display:none;animation:in .25s ease}.page.active{display:block}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 h1{font-size:clamp(29px,6vw,40px);letter-spacing:-1.5px;margin:7px 0 13px}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:10px 0}
@@ -39,11 +39,20 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#101329ed;backdrop-filter:
 .install{display:none}.install.show{display:inline-flex}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:390px){.nav button{padding:7px 5px;font-size:9px}.nav button span{font-size:18px}.app{padding-left:13px;padding-right:13px}}
+.mark svg{width:80%;height:80%}
+#intro{position:fixed;inset:0;z-index:50;background:#05060f;display:grid;place-items:center;overflow:hidden;animation:introOut .45s 2.35s ease forwards}
+#intro svg{width:min(62vw,280px);overflow:visible;transform-origin:22% 46%;animation:zoom 1.2s 1.6s cubic-bezier(.7,0,.85,.3) forwards;filter:drop-shadow(0 0 28px #6f86ff99)}
+#intro .c,#intro .s,#intro .d{stroke-dasharray:1 2;stroke-dashoffset:1.1;animation:draw .9s cubic-bezier(.6,0,.2,1) forwards}
+#intro .s{animation-delay:.55s}#intro .d{animation-delay:.75s;animation-duration:.55s}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes zoom{to{transform:scale(38)}}@keyframes introOut{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#intro{animation-delay:.6s}#intro svg{animation:none}#intro path{animation:none!important;stroke-dashoffset:0!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="cg" gradientUnits="userSpaceOnUse" x1="90" y1="80" x2="420" y2="460"><stop offset="0" stop-color="#c9d3ff"/><stop offset=".45" stop-color="#6f86ff"/><stop offset="1" stop-color="#a45cff"/></linearGradient><radialGradient id="bg" cx=".75" cy=".15" r="1"><stop offset="0" stop-color="#2a2b66"/><stop offset="1" stop-color="#090b19"/></radialGradient></defs></svg>
+<div id="intro" onclick="this.remove()" onanimationend="if(event.animationName==='introOut')this.remove()"><svg viewBox="0 0 512 512" aria-hidden="true"><path class="c" d="M 350 140 A 134 134 0 1 0 350 330" pathLength="1" fill="none" stroke="url(#cg)" stroke-width="70" stroke-linecap="round"/><path class="s" d="M 327 156 A 108 108 0 0 0 160 190" pathLength="1" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/><path class="d" d="M 258 378 L 246 412 C 300 405 310 464 230 459" pathLength="1" fill="none" stroke="url(#cg)" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <div class="app">
-<header><div class="brand"><div class="mark">Ç</div>ÇİĞİT</div><div class="avatar" id="topAvatar">Ç</div></header>
+<header><div class="brand"><div class="mark"><svg viewBox="0 0 512 512" aria-hidden="true"><path class="c" d="M 350 140 A 134 134 0 1 0 350 330" pathLength="1" fill="none" stroke="url(#cg)" stroke-width="70" stroke-linecap="round"/><path class="s" d="M 327 156 A 108 108 0 0 0 160 190" pathLength="1" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/><path class="d" d="M 258 378 L 246 412 C 300 405 310 464 230 459" pathLength="1" fill="none" stroke="url(#cg)" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/></svg></div>ÇİĞİT</div><div class="avatar" id="topAvatar">Ç</div></header>
 <main>
 <section class="page active" id="home">
 <div class="muted">KİŞİSEL KONTROL MERKEZİ</div><h1>Kendi ritmini <span class="gradient">oluştur.</span></h1>
