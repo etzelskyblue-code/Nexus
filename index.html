@@ -3,259 +3,365 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b16">
-<title>NEXUS | Personal Space</title>
+<meta name="theme-color" content="#090b18">
+<title>NEXUS 2.0</title>
 <style>
 :root{
- --bg:#080b16;--panel:#11182a;--panel2:#151e33;
- --blue:#658cff;--purple:#a16eff;--text:#f4f6ff;
- --muted:#8994ad;--border:rgba(255,255,255,.08);
+ --bg:#090b18;--panel:#11162a;--panel2:#171e36;
+ --indigo:#536dfe;--indigo2:#788bff;--purple:#9274ff;
+ --text:#f4f5ff;--muted:#929bb7;--line:#ffffff12;
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Inter,system-ui,-apple-system,sans-serif;
- min-height:100vh;overflow-x:hidden;
-}
-button{font:inherit;color:inherit;cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer;color:inherit}
 button:active{transform:scale(.96)}
-#intro{
- position:fixed;inset:0;z-index:20;background:#080b16;
- display:flex;flex-direction:column;align-items:center;
- justify-content:center;transition:opacity .7s,visibility .7s;
-}
-#intro.hide{opacity:0;visibility:hidden}
+.app{max-width:1150px;margin:auto;padding:22px 20px 110px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:4px}
 .logo{
- width:82px;height:82px;border-radius:27px;
- display:grid;place-items:center;font-size:43px;font-weight:900;
- background:linear-gradient(135deg,#628cff,#a16eff);
- box-shadow:0 0 65px #658cff66;
- animation:float 2s infinite ease-in-out;
+ width:45px;height:45px;border-radius:15px;display:grid;place-items:center;
+ background:linear-gradient(140deg,#536dfe,#3948c7);
+ color:white;font-family:Georgia,serif;font-style:italic;font-weight:900;
+ font-size:35px;box-shadow:0 0 30px #536dfe55;
 }
-@keyframes float{50%{transform:translateY(-9px) rotate(3deg)}}
-.intro-title{font-size:34px;letter-spacing:8px;margin-top:25px}
-.intro-sub{color:var(--muted);font-size:12px;letter-spacing:4px;margin-top:8px}
-.loader{height:3px;width:110px;background:#222c43;margin-top:35px;border-radius:8px;overflow:hidden}
-.loader:after{content:"";display:block;width:40%;height:100%;background:var(--blue);animation:load 1.4s infinite}
-@keyframes load{to{transform:translateX(280%)}}
-.app{max-width:1100px;margin:auto;padding:25px 22px 110px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:35px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:3px}
-.brand .logo{width:39px;height:39px;border-radius:13px;font-size:22px}
-.avatar{
- width:43px;height:43px;border-radius:50%;display:grid;place-items:center;
- background:linear-gradient(135deg,#658cff,#a16eff);
- font-size:21px;font-weight:900;border:2px solid #ffffff22;
-}
-.greeting{color:var(--muted);font-size:14px}
-h1{font-size:32px;margin:8px 0 10px;letter-spacing:-1px}
-.gradient{background:linear-gradient(100deg,#82a7ff,#b58aff);background-clip:text;color:transparent}
+.avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#536dfe,#9274ff);font-weight:900}
+h1{font-size:clamp(27px,5vw,39px);letter-spacing:-1.5px;margin:8px 0 12px}
+h2{font-size:19px;margin:0 0 12px}
+h3{font-size:16px;margin:8px 0}
+p{line-height:1.65}
+.muted{color:var(--muted);font-size:13px}
+.gradient{background:linear-gradient(100deg,#8294ff,#b59aff);background-clip:text;color:transparent}
+.page{display:none;animation:enter .3s ease}
+.page.active{display:block}
+@keyframes enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
 .hero{
- position:relative;overflow:hidden;padding:27px;border:1px solid var(--border);
- border-radius:25px;background:linear-gradient(120deg,#17264a,#17152f);
- margin-bottom:23px;
+ padding:27px;border-radius:25px;border:1px solid #758aff25;
+ background:radial-gradient(circle at 90% 10%,#536dfe55,transparent 40%),linear-gradient(120deg,#172044,#17152d);
+ position:relative;overflow:hidden;margin-bottom:24px
 }
-.hero:after{content:"N";position:absolute;right:15px;top:-50px;font-size:210px;font-weight:900;color:#ffffff08}
-.hero p{color:#aab6d2;max-width:420px;line-height:1.7;font-size:14px}
-.primary{
- border:0;border-radius:12px;padding:12px 18px;
- background:linear-gradient(110deg,#628cff,#966dff);
- font-weight:700;box-shadow:0 8px 25px #658cff33;
- transition:.2s;
+.hero:after{content:"𝑵";position:absolute;right:22px;top:-55px;font:italic 230px Georgia;color:#ffffff0a}
+.hero p{color:#b5bfdc;max-width:490px;font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:18px;transition:.2s}
+.card:hover{border-color:#7185ff55;transform:translateY(-2px)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.section{display:flex;justify-content:space-between;align-items:center;margin:27px 0 14px}
+.icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#536dfe20;font-size:20px}
+.stat{font-size:27px;font-weight:850;margin:12px 0 2px}
+.btn{
+ border:0;border-radius:12px;padding:12px 17px;
+ background:linear-gradient(110deg,#536dfe,#7764ec);
+ font-weight:750;box-shadow:0 7px 24px #536dfe30;transition:.2s
 }
-.primary:hover{filter:brightness(1.15);transform:translateY(-2px)}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px}
-.section-head h2{font-size:17px;margin:0}
-.muted{color:var(--muted);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.card{
- background:var(--panel);border:1px solid var(--border);
- border-radius:19px;padding:19px;transition:.25s;
+.btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.btn.secondary{background:#252e50;box-shadow:none;border:1px solid var(--line)}
+.field{
+ width:100%;padding:14px;border:1px solid var(--line);
+ border-radius:12px;background:var(--panel2);color:white;
+ outline:none;margin:8px 0 12px
 }
-.card:hover{transform:translateY(-3px);border-color:#658cff66}
-.stat{font-size:27px;font-weight:800;margin:12px 0 3px}
-.icon{
- width:40px;height:40px;border-radius:13px;
- background:#658cff1c;display:grid;place-items:center;font-size:20px;
-}
-.progress{height:6px;background:#263047;border-radius:9px;margin-top:15px;overflow:hidden}
-.progress span{display:block;height:100%;background:linear-gradient(90deg,#658cff,#a16eff);border-radius:9px}
+.field:focus{border-color:var(--indigo)}
+textarea.field{resize:vertical;min-height:90px}
 nav{
  position:fixed;bottom:0;left:0;right:0;z-index:10;
- display:flex;justify-content:center;background:#0c1120eF;
- backdrop-filter:blur(22px);border-top:1px solid var(--border);
- padding:10px 8px calc(10px + env(safe-area-inset-bottom));
+ background:#0d1122ed;backdrop-filter:blur(20px);
+ border-top:1px solid var(--line);padding:9px 5px calc(9px + env(safe-area-inset-bottom))
 }
-.nav-inner{width:min(650px,100%);display:flex;justify-content:space-around}
-.nav-btn{background:none;border:0;color:var(--muted);padding:7px 13px;border-radius:13px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;transition:.2s}
-.nav-btn span{font-size:21px}
-.nav-btn.active{color:#91adff;background:#658cff18}
-.page{display:none;animation:appear .35s ease}
-.page.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
-.task{display:flex;align-items:center;gap:12px;margin:10px 0}
-.task input{accent-color:#799aff;width:18px;height:18px}
-.task.done .task-name{text-decoration:line-through;color:var(--muted)}
-.field{
- width:100%;padding:14px;background:var(--panel2);border:1px solid var(--border);
- border-radius:12px;color:white;margin:8px 0 15px;outline:none;
-}
-.field:focus{border-color:var(--blue)}
-.profile-big{
- width:100px;height:100px;border-radius:32px;font-size:50px;
- display:grid;place-items:center;margin:15px auto;
- background:linear-gradient(135deg,#658cff,#a16eff);
- box-shadow:0 12px 40px #658cff33;font-weight:900;
-}
-.empty{padding:35px;text-align:center;color:var(--muted)}
-.toast{
- position:fixed;bottom:90px;left:50%;transform:translate(-50%,20px);
- background:#202c48;padding:12px 20px;border-radius:12px;
- opacity:0;transition:.3s;pointer-events:none;z-index:30;
-}
+.nav-inner{max-width:700px;margin:auto;display:flex;justify-content:space-around}
+.nav-btn{background:none;border:0;color:var(--muted);padding:7px 10px;border-radius:13px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;min-width:53px}
+.nav-btn span{font-size:20px}
+.nav-btn.active{color:#aab8ff;background:#536dfe20}
+.task{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border:0}
+.task input{accent-color:var(--indigo);width:18px;height:18px}
+.done .task-text{text-decoration:line-through;color:var(--muted)}
+.small-btn{border:0;background:#ffffff0c;border-radius:9px;padding:8px;color:var(--muted)}
+.progress{height:7px;background:#28304b;border-radius:8px;overflow:hidden;margin-top:12px}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#536dfe,#a18aff);border-radius:8px}
+.chat-box{height: min(48vh,430px);overflow-y:auto;padding:13px;background:#0c1020;border:1px solid var(--line);border-radius:16px;margin-bottom:12px}
+.message{max-width:88%;padding:12px 14px;border-radius:15px;margin:9px 0;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.message.bot{background:#19213c;border:1px solid #536dfe25;border-bottom-left-radius:4px}
+.message.user{background:#465ce0;margin-left:auto;border-bottom-right-radius:4px}
+.chat-row{display:flex;gap:8px}
+.chat-row input{flex:1;min-width:0}
+.pill{font-size:11px;color:#aebaff;background:#536dfe20;border-radius:30px;padding:6px 10px;display:inline-block}
+.timer{text-align:center;padding:25px 10px}
+.timer-number{font-size:65px;font-weight:850;letter-spacing:-3px;font-variant-numeric:tabular-nums}
+.timer-ring{width:210px;height:210px;border:7px solid #536dfe55;border-top-color:#8999ff;border-radius:50%;margin:15px auto;display:grid;place-items:center;box-shadow:0 0 40px #536dfe18}
+.habit{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.habit:last-child{border:0}
+.note{white-space:pre-wrap;overflow-wrap:anywhere}
+.toast{position:fixed;bottom:95px;left:50%;transform:translate(-50%,20px);opacity:0;background:#27345b;padding:12px 18px;border-radius:12px;transition:.25s;z-index:30;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.app{padding-top:35px}}
-@media(max-width:380px){.nav-btn{padding:7px 8px}.nav-btn span{font-size:19px}h1{font-size:27px}}
+#intro{position:fixed;inset:0;z-index:50;background:#090b18;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.7s}
+#intro.hide{opacity:0;visibility:hidden}
+#intro .logo{width:90px;height:90px;font-size:67px;border-radius:28px;animation:float 2s infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+.intro-title{font-size:32px;letter-spacing:9px;margin-top:22px}
+.loader{width:115px;height:3px;background:#222b48;margin-top:30px;overflow:hidden}
+.loader:after{content:"";display:block;width:40%;height:100%;background:#8294ff;animation:load 1.2s infinite}
+@keyframes load{to{transform:translateX(300%)}}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:390px){.nav-btn{padding:7px 5px;font-size:9px}.nav-btn span{font-size:18px}.app{padding-left:14px;padding-right:14px}}
 </style>
 </head>
 <body>
+
 <div id="intro">
- <div class="logo">N</div>
+ <div class="logo">𝑵</div>
  <div class="intro-title">NEXUS</div>
- <div class="intro-sub">YOUR PERSONAL UNIVERSE</div>
+ <div class="muted" style="letter-spacing:4px;margin-top:9px">BEYOND YOUR LIMITS</div>
  <div class="loader"></div>
 </div>
 
 <div class="app">
 <header>
- <div class="brand"><div class="logo">N</div>NEXUS</div>
- <div class="avatar" id="smallAvatar">N</div>
+ <div class="brand"><div class="logo">𝑵</div>NEXUS <span class="pill">2.0</span></div>
+ <div class="avatar" id="topAvatar">N</div>
 </header>
 
 <main>
-<section id="home" class="page active">
- <div class="greeting" id="greeting">HOŞ GELDİN</div>
- <h1>Kendi dünyanı <span class="gradient">tasarla.</span></h1>
+<section class="page active" id="home">
+ <div class="muted" id="welcome">PERSONAL CONTROL CENTER</div>
+ <h1>Potansiyelini <span class="gradient">keşfet.</span></h1>
  <div class="hero">
-  <div class="muted">NEXUS PERSONAL SPACE</div>
-  <h2>Yeni bir başlangıç.</h2>
-  <p>Hedeflerini belirle. Zamanını yönet. Fikirlerini geliştir. Kontrol sende.</p>
-  <button class="primary" onclick="showPage('tasks')">Harekete geç →</button>
+  <span class="pill">YOUR PERSONAL UNIVERSE</span>
+  <h2 style="font-size:25px;margin-top:18px">Sınırlarını yeniden tanımla.</h2>
+  <p>Fikirlerini organize et, hedeflerini takip et ve zamanını yönet. NEXUS senin kişisel çalışma alanın.</p>
+  <button class="btn" onclick="go('ai')">NOVA ile konuş ↗</button>
  </div>
- <div class="section-head"><h2>Genel bakış</h2><span class="muted">BUGÜN</span></div>
+ <div class="section"><h2>Kontrol paneli</h2><span class="muted">GENEL BAKIŞ</span></div>
  <div class="grid">
-  <div class="card"><div class="icon">✓</div><div class="stat" id="taskStat">0</div><div class="muted">Tamamlanan görev</div></div>
+  <div class="card"><div class="icon">☑</div><div class="stat" id="taskStat">0</div><div class="muted">Tamamlanan görev</div></div>
   <div class="card"><div class="icon">◎</div><div class="stat" id="goalStat">0</div><div class="muted">Aktif hedef</div></div>
-  <div class="card"><div class="icon">⚡</div><div class="stat" id="dayStat">01</div><div class="muted">NEXUS günü</div></div>
-  <div class="card"><div class="icon">✦</div><div class="stat">∞</div><div class="muted">Potansiyel</div></div>
+  <div class="card"><div class="icon">◷</div><div class="stat" id="focusStat">0</div><div class="muted">Odak dakikası</div></div>
+  <div class="card"><div class="icon">✦</div><div class="stat" id="habitStat">0</div><div class="muted">Bugünkü rutin</div></div>
  </div>
- <div class="section-head"><h2>Bugünün odağı</h2></div>
- <div class="card"><div class="muted">KÜÇÜK ADIMLAR, BÜYÜK DEĞİŞİMLER</div><h3>Bugün kendin için ne yapacaksın?</h3><p class="muted">Bir görev ekleyerek başla.</p><button class="primary" onclick="showPage('tasks')">Görev ekle +</button></div>
+ <div class="section"><h2>Hızlı erişim</h2></div>
+ <div class="grid">
+  <div class="card" onclick="go('focus')" style="cursor:pointer"><div class="icon">◷</div><h3>Odak modu</h3><div class="muted">Dikkatini topla</div></div>
+  <div class="card" onclick="go('notes')" style="cursor:pointer"><div class="icon">✎</div><h3>Not defteri</h3><div class="muted">Fikirlerini kaydet</div></div>
+  <div class="card" onclick="go('habits')" style="cursor:pointer"><div class="icon">↗</div><h3>Alışkanlıklar</h3><div class="muted">Rutinlerini geliştir</div></div>
+  <div class="card" onclick="go('ai')" style="cursor:pointer"><div class="icon">✧</div><h3>NOVA AI</h3><div class="muted">Kişisel asistanın</div></div>
+ </div>
+ <div class="section"><h2>Günün düşüncesi</h2></div>
+ <div class="card"><span class="pill">NEXUS INSIGHT</span><p id="quote" style="font-size:16px">Büyük değişimler, tekrar edilen küçük kararların sonucudur.</p><button class="small-btn" onclick="newQuote()">Başka bir düşünce ↻</button></div>
 </section>
 
-<section id="tasks" class="page">
- <div class="greeting">PLANLAMA</div><h1>Görevlerin<span class="gradient">.</span></h1>
+<section class="page" id="ai">
+ <div class="muted">NEXUS INTELLIGENCE</div>
+ <h1>NOVA <span class="gradient">AI.</span></h1>
+ <div class="card" style="margin-bottom:13px">
+  <div style="display:flex;align-items:center;gap:12px">
+   <div class="logo">✧</div><div><b>NOVA kişisel asistan</b><div class="muted">NEXUS yerel asistanı · Hazır</div></div>
+  </div>
+  <p class="muted">Görevlerini planla, fikir üret, hedeflerini düzenle veya bir konu hakkında yardım iste.</p>
+ </div>
+ <div class="chat-box" id="chat">
+  <div class="message bot">Merhaba! Ben NOVA. NEXUS içindeki kişisel asistanınım. ✦
+
+Bugün ne üzerinde çalışıyoruz?</div>
+ </div>
+ <div class="chat-row">
+  <input id="chatInput" class="field" placeholder="NOVA'ya bir şey sor..." maxlength="500">
+  <button class="btn" onclick="sendChat()">Gönder</button>
+ </div>
+ <div class="section"><h2>Hızlı komutlar</h2></div>
+ <div class="grid">
+  <button class="card" onclick="quickAsk('Bugün için bir çalışma planı hazırla')">📅 Günlük plan</button>
+  <button class="card" onclick="quickAsk('Bana yaratıcı proje fikirleri ver')">💡 Fikir üret</button>
+  <button class="card" onclick="quickAsk('Motivasyonumu artıracak bir öneri ver')">⚡ Motivasyon</button>
+  <button class="card" onclick="quickAsk('Hedeflerimi nasıl düzenleyebilirim?')">🎯 Hedefler</button>
+ </div>
+ <p class="muted" style="margin-top:15px">Bilgi: Bu sürümde NOVA yerel komutlar ve uygulama verileriyle çalışır. Gerçek bir gelişmiş dil modeli için güvenli sunucu ve AI API bağlantısı gereklidir.</p>
+</section>
+
+<section class="page" id="tasks">
+ <div class="muted">PRODUCTIVITY</div><h1>Görevlerin<span class="gradient">.</span></h1>
  <div class="card">
-  <input id="taskInput" class="field" placeholder="Yeni görevini yaz..." maxlength="100">
-  <button class="primary" onclick="addTask()">+ Görev oluştur</button>
+  <input id="taskInput" class="field" placeholder="Yeni görevini yaz..." maxlength="120">
+  <button class="btn" onclick="addTask()">+ Görev ekle</button>
  </div>
- <div class="section-head"><h2>Görev listesi</h2><span class="muted" id="taskCount">0 görev</span></div>
- <div class="card" id="taskList"><div class="empty">Henüz görev yok.</div></div>
+ <div class="section"><h2>Görev listesi</h2><span class="muted" id="taskCount">0 görev</span></div>
+ <div class="card" id="taskList"><div class="muted">Henüz görev yok.</div></div>
 </section>
 
-<section id="goals" class="page">
- <div class="greeting">VİZYON</div><h1>Hedeflerin<span class="gradient">.</span></h1>
+<section class="page" id="goals">
+ <div class="muted">LONG-TERM VISION</div><h1>Hedeflerin<span class="gradient">.</span></h1>
  <div class="card">
-  <input id="goalInput" class="field" placeholder="Yeni hedefini yaz..." maxlength="100">
-  <button class="primary" onclick="addGoal()">+ Hedef oluştur</button>
+  <input id="goalInput" class="field" placeholder="Ulaşmak istediğin hedef..." maxlength="120">
+  <button class="btn" onclick="addGoal()">+ Hedef oluştur</button>
  </div>
- <div class="section-head"><h2>Uzun vadeli hedefler</h2></div>
- <div id="goalList"><div class="card empty">Henüz hedef eklemedin.</div></div>
+ <div class="section"><h2>Gelecek planların</h2></div>
+ <div id="goalList"></div>
 </section>
 
-<section id="profile" class="page">
- <div class="greeting">KİŞİSEL ALAN</div><h1>Profilin<span class="gradient">.</span></h1>
+<section class="page" id="focus">
+ <div class="muted">DEEP WORK</div><h1>Odak <span class="gradient">modu.</span></h1>
+ <div class="card timer">
+  <span class="pill">POMODORO SESSION</span>
+  <div class="timer-ring"><div><div class="timer-number" id="timer">25:00</div><div class="muted">ODAK SÜRESİ</div></div></div>
+  <div class="muted" id="timerStatus">Yeni bir odak oturumuna hazırsın.</div>
+  <div style="display:flex;justify-content:center;gap:9px;margin-top:20px;flex-wrap:wrap">
+   <button class="btn" id="timerButton" onclick="toggleTimer()">Başlat</button>
+   <button class="btn secondary" onclick="resetTimer()">Sıfırla</button>
+  </div>
+  <div class="section"><h2>Oturum süresi</h2></div>
+  <div style="display:flex;justify-content:center;gap:8px">
+   <button class="small-btn" onclick="setDuration(15)">15 dk</button>
+   <button class="small-btn" onclick="setDuration(25)">25 dk</button>
+   <button class="small-btn" onclick="setDuration(45)">45 dk</button>
+   <button class="small-btn" onclick="setDuration(60)">60 dk</button>
+  </div>
+ </div>
+ <div class="card" style="margin-top:14px"><b>Odak ipucu</b><p class="muted">Tek seferde tek işe odaklan. Bildirimleri kapat ve oturum bitene kadar görevinden ayrılma.</p></div>
+</section>
+
+<section class="page" id="habits">
+ <div class="muted">DAILY SYSTEM</div><h1>Alışkanlıkların<span class="gradient">.</span></h1>
+ <div class="card">
+  <input id="habitInput" class="field" placeholder="Yeni rutin ekle..." maxlength="90">
+  <button class="btn" onclick="addHabit()">+ Rutin oluştur</button>
+ </div>
+ <div class="section"><h2>Bugünün rutinleri</h2><span class="muted" id="habitCount">0 rutin</span></div>
+ <div class="card" id="habitList"></div>
+</section>
+
+<section class="page" id="notes">
+ <div class="muted">IDEA VAULT</div><h1>Not defteri<span class="gradient">.</span></h1>
+ <div class="card">
+  <input id="noteTitle" class="field" placeholder="Not başlığı..." maxlength="90">
+  <textarea id="noteText" class="field" placeholder="Fikrini buraya yaz..."></textarea>
+  <button class="btn" onclick="addNote()">Notu kaydet</button>
+ </div>
+ <div class="section"><h2>Kayıtlı notların</h2></div>
+ <div id="noteList"></div>
+</section>
+
+<section class="page" id="explore">
+ <div class="muted">DISCOVER MORE</div><h1>Keşfet<span class="gradient">.</span></h1>
+ <div class="card" style="margin-bottom:13px"><span class="pill">01 · ÜRETKENLİK</span><h2 style="margin-top:14px">Derin çalışma</h2><p class="muted">Dikkatini dağıtan unsurları azalt, tek bir işe odaklan ve kaliteli çalışma süreleri oluştur.</p><button class="btn" onclick="go('focus')">Odak moduna geç</button></div>
+ <div class="card" style="margin-bottom:13px"><span class="pill">02 · FİKİR GELİŞTİRME</span><h2 style="margin-top:14px">Fikirlerini yakala</h2><p class="muted">Aklına gelen fikirleri kaydet. Sonra onları küçük, uygulanabilir adımlara dönüştür.</p><button class="btn" onclick="go('notes')">Not oluştur</button></div>
+ <div class="card" style="margin-bottom:13px"><span class="pill">03 · SÜREKLİLİK</span><h2 style="margin-top:14px">Sistem kur</h2><p class="muted">Motivasyon değişebilir. Küçük ama sürdürülebilir rutinler uzun vadede daha sağlam sonuç verir.</p><button class="btn" onclick="go('habits')">Rutin oluştur</button></div>
+ <div class="card"><span class="pill">04 · PLANLAMA</span><h2 style="margin-top:14px">Geleceği tasarla</h2><p class="muted">Büyük hedefleri haftalık ve günlük görevlere bölerek ilerlemeni görünür hale getir.</p><button class="btn" onclick="go('goals')">Hedef belirle</button></div>
+</section>
+
+<section class="page" id="profile">
+ <div class="muted">YOUR IDENTITY</div><h1>Profilin<span class="gradient">.</span></h1>
  <div class="card" style="text-align:center">
-  <div class="profile-big" id="bigAvatar">N</div>
-  <h2 id="profileTitle">NEXUS Kullanıcısı</h2>
-  <div class="muted">YOUR PERSONAL UNIVERSE</div>
+  <div class="logo" id="bigAvatar" style="width:100px;height:100px;border-radius:30px;font-size:65px;margin:12px auto">𝑵</div>
+  <h2 id="profileName">NEXUS Kullanıcısı</h2><span class="pill">NEXUS MEMBER</span>
  </div>
- <div class="section-head"><h2>Profil ayarları</h2></div>
+ <div class="section"><h2>Profil ayarları</h2></div>
  <div class="card">
-  <label class="muted">Görünen adın</label>
-  <input id="nameInput" class="field" placeholder="Adını gir">
-  <label class="muted">Profil simgesi (tek harf)</label>
-  <input id="avatarInput" class="field" maxlength="2" placeholder="N">
-  <button class="primary" onclick="saveProfile()">Değişiklikleri kaydet</button>
+  <label class="muted">Görünen ad</label><input id="nameInput" class="field" maxlength="40">
+  <label class="muted">Profil harfi</label><input id="avatarInput" class="field" maxlength="2">
+  <button class="btn" onclick="saveProfile()">Değişiklikleri kaydet</button>
  </div>
- <div class="section-head"><h2>Uygulama</h2></div>
- <div class="card"><p class="muted">NEXUS · Sürüm 1.0</p><p class="muted">Kişisel alanın. Kendi kuralların.</p></div>
+ <div class="section"><h2>Uygulama bilgisi</h2></div>
+ <div class="card"><p>NEXUS 2.0</p><p class="muted">Your personal universe.</p><p class="muted">Veriler bu tarayıcıda saklanır.</p></div>
 </section>
 </main>
 </div>
 
 <nav><div class="nav-inner">
- <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>Ana sayfa</button>
- <button class="nav-btn" data-page="tasks" onclick="showPage('tasks')"><span>☷</span>Görevler</button>
- <button class="nav-btn" data-page="goals" onclick="showPage('goals')"><span>◎</span>Hedefler</button>
- <button class="nav-btn" data-page="profile" onclick="showPage('profile')"><span>◉</span>Profil</button>
+ <button class="nav-btn active" data-id="home" onclick="go('home')"><span>⌂</span>Ana sayfa</button>
+ <button class="nav-btn" data-id="ai" onclick="go('ai')"><span>✧</span>NOVA</button>
+ <button class="nav-btn" data-id="tasks" onclick="go('tasks')"><span>☷</span>Görevler</button>
+ <button class="nav-btn" data-id="goals" onclick="go('goals')"><span>◎</span>Hedefler</button>
+ <button class="nav-btn" data-id="explore" onclick="go('explore')"><span>⌕</span>Keşfet</button>
+ <button class="nav-btn" data-id="profile" onclick="go('profile')"><span>◉</span>Profil</button>
 </div></nav>
 <div class="toast" id="toast"></div>
 
 <script>
 const $=id=>document.getElementById(id);
-const get=(key, fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
-let tasks=get('nx_tasks',[]);
-let goals=get('nx_goals',[]);
-let profile=get('nx_profile',{name:'NEXUS Kullanıcısı',avatar:'N'});
-function persist(){localStorage.setItem('nx_tasks',JSON.stringify(tasks));localStorage.setItem('nx_goals',JSON.stringify(goals))}
-function notify(message){$('toast').textContent=message;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
-function showPage(id){
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem('nexus2_'+k))??d}catch{return d}};
+const save=(k,v)=>localStorage.setItem('nexus2_'+k,JSON.stringify(v));
+let tasks=read('tasks',[]),goals=read('goals',[]),habits=read('habits',[]),notes=read('notes',[]);
+let profile=read('profile',{name:'NEXUS Kullanıcısı',avatar:'𝑵'});
+let focusMinutes=read('focusMinutes',0);
+let seconds=25*60,initialSeconds=seconds,timerInterval=null,running=false;
+const today=()=>new Date().toLocaleDateString('tr-TR');
+function notify(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function go(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.id===id));
  $(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});
 }
-function addTask(){
- const v=$('taskInput').value.trim();if(!v)return notify('Bir görev yazmalısın.');
- tasks.unshift({id:Date.now(),text:v,done:false});$('taskInput').value='';persist();render();notify('Görev oluşturuldu.');
-}
-function toggleTask(id){tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);persist();render()}
-function deleteTask(id){tasks=tasks.filter(t=>t.id!==id);persist();render();notify('Görev silindi.')}
-function addGoal(){
- const v=$('goalInput').value.trim();if(!v)return notify('Bir hedef yazmalısın.');
- goals.unshift({id:Date.now(),text:v});$('goalInput').value='';persist();render();notify('Hedef eklendi.');
-}
-function deleteGoal(id){goals=goals.filter(g=>g.id!==id);persist();render();notify('Hedef silindi.')}
-function saveProfile(){
- profile.name=$('nameInput').value.trim()||'NEXUS Kullanıcısı';
- profile.avatar=$('avatarInput').value.trim().slice(0,2).toUpperCase()||'N';
- localStorage.setItem('nx_profile',JSON.stringify(profile));render();notify('Profil güncellendi.');
-}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addTask(){let v=$('taskInput').value.trim();if(!v)return notify('Görev yazmalısın.');tasks.unshift({id:Date.now(),text:v,done:false});$('taskInput').value='';save('tasks',tasks);render();notify('Görev eklendi.')}
+function toggleTask(id){tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);save('tasks',tasks);render()}
+function deleteTask(id){tasks=tasks.filter(t=>t.id!==id);save('tasks',tasks);render()}
+function addGoal(){let v=$('goalInput').value.trim();if(!v)return notify('Hedef yazmalısın.');goals.unshift({id:Date.now(),text:v});$('goalInput').value='';save('goals',goals);render();notify('Hedef eklendi.')}
+function deleteGoal(id){goals=goals.filter(g=>g.id!==id);save('goals',goals);render()}
+function addHabit(){let v=$('habitInput').value.trim();if(!v)return notify('Rutin yazmalısın.');habits.push({id:Date.now(),text:v,days:[]});$('habitInput').value='';save('habits',habits);render();notify('Rutin oluşturuldu.')}
+function toggleHabit(id){habits=habits.map(h=>h.id===id?{...h,days:h.days.includes(today())?h.days.filter(d=>d!==today()):[...h.days,today()]}:h);save('habits',habits);render()}
+function deleteHabit(id){habits=habits.filter(h=>h.id!==id);save('habits',habits);render()}
+function addNote(){let title=$('noteTitle').value.trim(),body=$('noteText').value.trim();if(!title&&!body)return notify('Not içeriği boş.');notes.unshift({id:Date.now(),title:title||'Yeni not',body});$('noteTitle').value='';$('noteText').value='';save('notes',notes);render();notify('Not kaydedildi.')}
+function deleteNote(id){notes=notes.filter(n=>n.id!==id);save('notes',notes);render()}
+function saveProfile(){profile.name=$('nameInput').value.trim()||'NEXUS Kullanıcısı';profile.avatar=$('avatarInput').value.trim().slice(0,2)||'𝑵';save('profile',profile);render();notify('Profil güncellendi.')}
 function render(){
- $('taskList').innerHTML=tasks.length?tasks.map(t=>`
- <div class="task ${t.done?'done':''}">
- <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})">
- <div class="task-name" style="flex:1">${escapeHTML(t.text)}</div>
- <button onclick="deleteTask(${t.id})" style="background:none;border:0;color:#8994ad">✕</button>
- </div>`).join(''):'<div class="empty">Henüz görev yok.</div>';
- $('goalList').innerHTML=goals.length?goals.map(g=>`
- <div class="card" style="margin-bottom:10px;display:flex;align-items:center;gap:12px">
- <div class="icon">◎</div><div style="flex:1">${escapeHTML(g.text)}</div>
- <button onclick="deleteGoal(${g.id})" style="background:none;border:0;color:#8994ad">✕</button>
- </div>`).join(''):'<div class="card empty">Henüz hedef eklemedin.</div>';
+ $('taskList').innerHTML=tasks.length?tasks.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><div class="task-text" style="flex:1">${esc(t.text)}</div><button class="small-btn" onclick="deleteTask(${t.id})">✕</button></div>`).join(''):'<div class="muted">Henüz görev yok.</div>';
+ $('goalList').innerHTML=goals.length?goals.map(g=>`<div class="card" style="margin-bottom:10px;display:flex;align-items:center;gap:10px"><div class="icon">◎</div><div style="flex:1">${esc(g.text)}</div><button class="small-btn" onclick="deleteGoal(${g.id})">✕</button></div>`).join(''):'<div class="card muted">Henüz hedef eklemedin.</div>';
+ $('habitList').innerHTML=habits.length?habits.map(h=>`<div class="habit"><div><b>${esc(h.text)}</b><div class="muted">${h.days.length} gün tamamlandı</div></div><div style="display:flex;gap:6px"><button class="small-btn" onclick="toggleHabit(${h.id})">${h.days.includes(today())?'✓ Tamamlandı':'+ Tamamla'}</button><button class="small-btn" onclick="deleteHabit(${h.id})">✕</button></div></div>`).join(''):'<div class="muted">Henüz rutin yok.</div>';
+ $('noteList').innerHTML=notes.length?notes.map(n=>`<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:10px"><b>${esc(n.title)}</b><button class="small-btn" onclick="deleteNote(${n.id})">✕</button></div><p class="muted note">${esc(n.body)}</p></div>`).join(''):'<div class="card muted">Henüz not yok.</div>';
  $('taskStat').textContent=tasks.filter(t=>t.done).length;
  $('goalStat').textContent=goals.length;
+ $('focusStat').textContent=focusMinutes;
+ $('habitStat').textContent=habits.filter(h=>h.days.includes(today())).length;
  $('taskCount').textContent=tasks.length+' görev';
- $('smallAvatar').textContent=profile.avatar;$('bigAvatar').textContent=profile.avatar;
- $('profileTitle').textContent=profile.name;
+ $('habitCount').textContent=habits.length+' rutin';
+ $('topAvatar').textContent=profile.avatar;
+ $('bigAvatar').textContent=profile.avatar;
+ $('profileName').textContent=profile.name;
  $('nameInput').value=profile.name;$('avatarInput').value=profile.avatar;
- $('greeting').textContent='HOŞ GELDİN, '+profile.name.toLocaleUpperCase('tr-TR');
+ $('welcome').textContent='HOŞ GELDİN, '+profile.name.toLocaleUpperCase('tr-TR');
 }
-function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const quotes=['Büyük değişimler, tekrar edilen küçük kararların sonucudur.','Başlamak için mükemmel zamanı bekleme.','Disiplin, hedeflerinle arandaki köprüdür.','Her gün küçük bir ilerleme de ilerlemedir.','Dikkatini verdiğin şey büyür.'];
+function newQuote(){$('quote').textContent=quotes[Math.floor(Math.random()*quotes.length)]}
+function setDuration(m){if(running)return notify('Önce sayacı durdur.');seconds=m*60;initialSeconds=seconds;updateTimer()}
+function updateTimer(){$('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+function toggleTimer(){
+ if(running){clearInterval(timerInterval);running=false;$('timerButton').textContent='Devam et';$('timerStatus').textContent='Oturum duraklatıldı.';return}
+ running=true;$('timerButton').textContent='Duraklat';$('timerStatus').textContent='Odaklanıyorsun. Devam et!';
+ timerInterval=setInterval(()=>{
+  seconds--;updateTimer();
+  if(seconds<=0){clearInterval(timerInterval);running=false;focusMinutes+=Math.round(initialSeconds/60);save('focusMinutes',focusMinutes);seconds=initialSeconds;updateTimer();$('timerButton').textContent='Başlat';$('timerStatus').textContent='Oturum tamamlandı. Tebrikler!';render();notify('Odak oturumu tamamlandı!')}
+ },1000);
+}
+function resetTimer(){clearInterval(timerInterval);running=false;seconds=initialSeconds;updateTimer();$('timerButton').textContent='Başlat';$('timerStatus').textContent='Sayaç sıfırlandı.'}
+function addMessage(text,type){let d=document.createElement('div');d.className='message '+type;d.textContent=text;$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight}
+function quickAsk(q){$('chatInput').value=q;sendChat()}
+function sendChat(){
+ let q=$('chatInput').value.trim();if(!q)return;
+ $('chatInput').value='';addMessage(q,'user');
+ setTimeout(()=>addMessage(novaReply(q),'bot'),250);
+}
+function novaReply(q){
+ let s=q.toLocaleLowerCase('tr-TR');
+ if(/merhaba|selam|hey|hello/.test(s))return 'Merhaba! ✦ Bugün hangi konuda ilerlemek istiyorsun? Planlama, fikir geliştirme veya hedeflerini düzenleme konusunda yardımcı olabilirim.';
+ if(/plan|program|bugün|günlük/.test(s)){
+  let pending=tasks.filter(t=>!t.done);
+  let goalsText=goals.slice(0,3).map(g=>'• '+g.text).join('\n');
+  return 'Bir günlük plan oluşturalım:\n\n1. Öncelikli tek bir görev seç.\n2. 25 dakikalık odak oturumu başlat.\n3. Kısa bir mola ver.\n4. Kalan görevlerini önem sırasına koy.\n\nBekleyen görev sayın: '+pending.length+'\nAktif hedeflerin:\n'+(goalsText||'Henüz hedef eklememişsin.')+'\n\nİlk adım olarak en önemli görevini seçmeni öneririm.';
+ }
+ if(/görev|işlerim|bekleyen/.test(s))return 'NEXUS içinde '+tasks.length+' görevin var; '+tasks.filter(t=>!t.done).length+' tanesi bekliyor ve '+tasks.filter(t=>t.done).length+' tanesi tamamlandı. Görevler bölümünden yeni görev ekleyebilir veya mevcutlarını tamamlayabilirsin.';
+ if(/hedef/.test(s))return 'Şu anda '+goals.length+' aktif hedefin var.\n\nİyi bir hedefi üç parçaya ayır: ulaşmak istediğin sonuç, ölçülebilir ara adım ve ilk uygulanabilir görev. Hedeflerini Hedefler bölümüne kaydedebilirsin.';
+ if(/fikir|yaratıcı|proje/.test(s))return 'İşte deneyebileceğin üç fikir:\n\n1. Kişisel bilgi merkezi: Öğrendiğin bilgileri etiketlerle sakla.\n2. Haftalık analiz: Her hafta hedeflerine ne kadar yaklaştığını değerlendir.\n3. Mikro öğrenme: Her gün tek bir konuda 20 dakikalık öğrenme oturumu yap.\n\nHangisini geliştirelim?';
+ if(/motivasyon|istek|yoruldum/.test(s))return 'Büyük resmi bir anlığına bırak. Şu an tamamlayabileceğin en küçük adımı seç ve sadece ona odaklan. İstek gelmesini beklemek yerine başlamayı kolaylaştır. 10 dakika yeterli bir başlangıç olabilir.';
+ if(/alışkanlık|rutin/.test(s))return 'Alışkanlık oluştururken küçük başla. Yeni rutini mevcut bir davranışa bağla ve tamamladığında işaretle. NEXUS Alışkanlıklar bölümünde günlük ilerlemeni takip edebilirsin. Şu anda '+habits.length+' rutinin var.';
+ if(/odak|dikkat|çalış/.test(s))return 'Odaklanmak için tek görev seç, gereksiz bildirimleri kapat ve 25 dakika çalış. NEXUS Odak modunu açarak sayaç başlatabilirsin. Oturum sonunda kısa mola ver.';
+ if(/not|kaydet|fikirlerim/.test(s))return 'Fikirlerini kaybetme! Not defterine başlık ve açıklama ekleyebilirsin. Böylece düşüncelerini daha sonra yeniden inceleyebilirsin. Şu anda '+notes.length+' kayıtlı notun var.';
+ if(/teşekkür/.test(s))return 'Rica ederim! Bir sonraki adımı birlikte netleştirebiliriz. ✦';
+ return 'Bunu biraz daha açabilir misin? Sana planlama, görev yönetimi, hedef belirleme, alışkanlıklar ve fikir geliştirme konularında yardımcı olabilirim.\n\nİstersen sorununu bir hedefe veya küçük bir eylem planına dönüştürelim.';
+}
+$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
 $('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
 $('goalInput').addEventListener('keydown',e=>{if(e.key==='Enter')addGoal()});
-render();
-setTimeout(()=>$('intro').classList.add('hide'),1900);
+$('habitInput').addEventListener('keydown',e=>{if(e.key==='Enter')addHabit()});
+render();updateTimer();
+setTimeout(()=>$('intro').classList.add('hide'),1700);
 </script>
 </body>
 </html>
