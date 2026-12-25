@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#10112b">
 <meta name="description" content="Çiğit — kişisel yaşam ve üretkenlik alanın.">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-512.png">
 <title>Çiğit</title>
 <style>
 :root{--bg:#0b0d1c;--panel:#151832;--panel2:#1c2142;--ink:#f5f6ff;--muted:#9ba3c2;--blue:#536dfe;--blue2:#8494ff;--line:#ffffff14}
@@ -92,7 +92,7 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#101329ed;backdrop-filter:
 const $=id=>document.getElementById(id),read=(k,d)=>{try{return JSON.parse(localStorage.getItem('cigit_'+k))??d}catch{return d}},save=(k,v)=>localStorage.setItem('cigit_'+k,JSON.stringify(v));
 let tasks=read('tasks',[]),goals=read('goals',[]),habits=read('habits',[]),notes=read('notes',[]),agenda=read('agenda',[]),profile=read('profile',{name:'Çiğit kullanıcısı',avatar:'Ç'}),focusTotal=read('focus',0);
 let secs=1500,initial=1500,interval=null,running=false;
-const date=()=>new Date().toISOString().slice(0,10),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const date=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)},esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2000)}
 function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.id===id));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
 function addTask(){let v=$('taskInput').value.trim();if(!v)return;tasks.unshift({id:Date.now(),text:v,done:false});$('taskInput').value='';save('tasks',tasks);render();toast('Görev eklendi')}
