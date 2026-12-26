@@ -84,6 +84,22 @@ select.field{color:#fff}#morning{position:fixed;inset:0;z-index:30;background:#0
 #quoteText{margin:0;font:italic 20px/1.55 Georgia,"Times New Roman",serif}#quoteBy{margin-top:14px;color:#f5d98a;font-size:12px;letter-spacing:2.5px;text-transform:uppercase}#quoteBy:before{content:"— "}#quoteBy:after{content:" —"}
 #quoteBox.show blockquote,#quoteBox.show figcaption{animation:in .6s ease}
 .passBox{position:fixed;inset:0;z-index:45;background:var(--bg);display:grid;place-items:center;padding:20px}.passBox .card{width:100%;max-width:360px;text-align:center}[hidden]{display:none!important}
+.taskHead{display:flex;align-items:center;gap:12px;margin-bottom:11px}.taskHead .bar{flex:1}#taskList{background:none;border:0;box-shadow:none;padding:0}
+.item.task{position:relative;margin-bottom:10px;padding:15px 14px 15px 16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#1d2146,#12152c);box-shadow:0 8px 22px #0004;overflow:hidden}
+.item.task:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue)}.item.task.p1:before{background:#ffd166}.item.task.p2:before{background:#ff5c6c}.item.task.p2{box-shadow:0 8px 24px #ff5c6c2e}
+.item.task input[type=checkbox]{appearance:none;width:28px;height:28px;flex:none;margin:0;border-radius:50%;border:2px solid var(--blue2);display:grid;place-content:center;cursor:pointer;transition:.25s}
+.item.task input:checked{background:linear-gradient(135deg,#4ee1a0,#38c6d9);border-color:transparent;box-shadow:0 0 16px #4ee1a0aa}.item.task input:checked:after{content:"✓";color:#06231a;font-weight:900;font-size:16px}
+.item.task.done{opacity:.72}
+.item.task.justDone{animation:pop .6s ease}.item.task.justDone:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,#ffffff55 50%,transparent 70%);animation:shine .8s ease forwards}.justDone input{animation:spin .6s cubic-bezier(.2,1.8,.4,1)}
+@keyframes pop{35%{transform:scale(1.045);box-shadow:0 0 30px #4ee1a088}}@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}@keyframes spin{from{transform:scale(.3) rotate(-180deg)}}
+.burst{position:fixed;width:0;height:0;z-index:28;pointer-events:none}.burst span{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--c);color:var(--c);font-size:17px;line-height:8px;animation:fly .9s cubic-bezier(.1,.8,.3,1) forwards}.burst span:nth-of-type(3n+1){background:none}
+.burst .ripple{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;border:3px solid #4ee1a0;animation:ripple .7s ease-out forwards}.burst .two{border-color:#c77dff;animation-delay:.12s}.burst b{position:absolute;left:-10px;top:-20px;white-space:nowrap;color:#ffd166;font-size:19px;text-shadow:0 2px 8px #000;animation:rise 1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}@keyframes ripple{to{transform:scale(4);opacity:0}}@keyframes rise{to{transform:translateY(-70px);opacity:0}}
+.zen{text-align:center;padding:26px 14px 20px;border-radius:30px;border:1px solid var(--line);background:radial-gradient(circle at 50% 34%,color-mix(in srgb,var(--blue) 38%,transparent),transparent 65%),linear-gradient(170deg,#15183a,#080a18);box-shadow:inset 0 1px 0 #ffffff14,0 20px 50px #0007}
+.halo{position:relative;width:250px;height:250px;margin:0 auto 20px;display:grid;place-items:center}.halo svg{position:absolute;inset:0;transform:rotate(-90deg)}.halo circle{fill:none;stroke:#ffffff12;stroke-width:3}.halo #brRing{stroke:#f5d98a;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+#brOrb{width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9,var(--blue2) 35%,var(--blue) 75%);box-shadow:0 0 55px var(--blue),0 0 100px #9d8bff55;opacity:.85}
+.zenText{position:absolute;display:grid;gap:2px;text-shadow:0 2px 10px #000}.zenText b{font:600 21px Georgia,serif}.zenText span{font-size:30px;font-weight:800}
+.zenBtn{min-width:170px;border-radius:30px;margin-bottom:8px}.tech{display:block;width:100%;text-align:left;margin-bottom:8px}.tech b{display:block;margin-bottom:3px}#lens .mini{flex:1}
 </style>
 </head>
 <body>
@@ -129,7 +145,7 @@ select.field{color:#fff}#morning{position:fixed;inset:0;z-index:30;background:#0
 </main></div>
 <nav><div class="nav">
 <button class="active" data-id="home" onclick="go('home')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Ana sayfa</button>
-<button data-id="agenda" onclick="go('agenda')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Ajanda</button>
+<button data-id="breath" onclick="go('breath')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/></svg>Nefes</button>
 <button data-id="tasks" onclick="go('tasks')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="6"/><path d="M8 12l3 3 5-6"/></svg>Görevler</button>
 <button data-id="nova" onclick="go('nova')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>NOVA</button>
 <button data-id="profile" onclick="go('profile')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</button>
