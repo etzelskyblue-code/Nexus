@@ -1,5 +1,5 @@
 // Şifreli kasa: AES-GCM, anahtar paroladan PBKDF2 ile türetilir. Parola hiçbir yerde saklanmaz.
-const APP=['app.js','extra.js','memories.js','profile.js','study.js','quotes.js','nova.js','security.js','zen.js','notify.js','exam.js'];
+const APP=['app.js','extra.js','memories.js','profile.js','study.js','quotes.js','nova.js','security.js','zen.js','notify.js','exam.js','chat-config.js','chat.js'];
 const vault=(()=>{
  const te=new TextEncoder(),td=new TextDecoder();
  const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
