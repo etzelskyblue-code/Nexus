@@ -1,12 +1,14 @@
-
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "io.github.etzelskyblue_code.twa",
       "sha256_cert_fingerprints": [
-        "75:9A:B0:65:8A:B8:0F:37:DB:4F:8E:D7:A4:A0:1B:31:64:9F:98:3B:0F:C8:60:43:78:24:EB:96:BF:2F:4C:DA"
+        "75:9A:B0:65:8A:B8:0F:37:DB:4F:8E:D7:A4:A0:1B:31:64:9F:98:3B:0F:C8:60:43:78:24:EB:96:BF:2F:4C:DA",
+        "DE:0C:34:74:17:72:0A:2B:F5:8E:B8:17:06:7C:90:9C:78:5A:5B:A0:00:39:6E:0E:AF:02:54:0B:BC:85:24:11"
       ]
     }
   }
