@@ -40,6 +40,6 @@ const examRender=render;
 render=function(){examRender();const k=track();
  $('tracks').innerHTML=Object.entries(TRACKS).map(([id,t])=>`<button class="card track ${id} ${k===id?'sel':''}" onclick="chooseTrack('${id}')"><span>${t.ikon}</span><b>${t.ad}</b><small>${t.alt}</small></button>`).join('');
  if(k){const t=TRACKS[k];$('careerTitle').innerHTML=`${t.ad}<span class="gradient">.</span>`;
-  $('careerBody').innerHTML=t.bilgi.map(b=>`<div class="card info"><b>${b[0]}</b><p>${b[1]}</p></div>`).join('')+`<button class="btn" onclick="useDate()">⏳ ${t.sinav[0]} geri sayımını ekle</button> <button class="btn secondary" onclick="openNews()">Haberler</button>`+sec('Resmi kaynaklar')+t.resmi.map(r=>link(r[1],`<b>${r[0]} ↗</b>`,'card newsItem')).join('')}
+  $('careerBody').className=k;$('careerBody').innerHTML=t.bilgi.map(b=>`<div class="card info"><b>${b[0]}</b><p>${b[1]}</p></div>`).join('')+`<button class="btn" onclick="useDate()">⏳ ${t.sinav[0]} geri sayımını ekle</button> <button class="btn secondary" onclick="openNews()">Haberler</button>`+sec('Resmi kaynaklar')+t.resmi.map(r=>link(r[1],`<b>${r[0]} ↗</b>`,'card newsItem')).join('')}
  drawNews()};
 render();
