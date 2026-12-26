@@ -103,12 +103,6 @@
    "d": "04.12.2026"
   },
   {
-   "t": "AGS sonuçları değişti!",
-   "u": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBUeExVWkQ5VDN3azNvbWlrVjRCc21xZ2tPdGZwUkVlWE9iMFBUZ3Y5aEFLVUlhbkg0SUVhMGh5amp2V2hIUkRKU3cwem9ydUVsS3RqeFlmc3Y?oc=5",
-   "k": "Van Olay",
-   "d": "04.12.2026"
-  },
-  {
    "t": "Mahkeme 4 soruyu iptal etti. AGS sonuçları yeniden hesaplandı",
    "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNT19lenFTZTdlTnpHY09FNW04M0VDSW5xMXhIMEN5MkdhSENRS3BnckxhaXJ1SThJZjVXcmprbmFjcncyazZqdTBZUFMxSTNyUXI1VnpjYmtSekc2VWZoQ3paLUJWQXhSVGs1eS1sMGxLZWx4ZnNNMXFSTjNLaS05MjAwVUtJWGxQb1pVSXZxcm5fZE5XbEFESWxQVmtBU1lLYVA1LVdDRdIBrAFBVV95cUxOX1FoZFp1Y2tWb25FUXNiY0FtVDZlSXI0YTAxUFNRdzRSVnpYdXRlbTUxbnhIZjFLeXNjU1JyUVVEZHByaFp2ZW1FWTNBM190eENYQ01lQ05PZXBOa0l5dDlBV0xFUlNnZnhjQUVKWjNyNW9jMUlCN3daSFFqaFdCRzFJZFF2aTh0OHNUay15UnY0dXhXNEo4OWt4Z0o5ejFlaXdoLWMyWWs2alho?oc=5",
    "k": "Memurlar.Net",
@@ -134,7 +128,7 @@
   },
   {
    "t": "2026 MEB AGS sonuç sorgulama ekranı: AGS'de hangi sorular iptal edildi?",
-   "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSkNlZ0k0amtEanI1TUZOdXZQWHZYX201aXJUNlh4NmljcG80RFRJQi1WbEt2R2NaWGxNRTR1YnZWOFU0Z285QjNBb3l6dFFwbUZRRjBpYmtlaUNiZnA2dVFBWS05ajN6a21lRHE4VW11MmItbTU3UmVtdEc0ZlhnMHRFN092SUY4NzNVN29WZ05EbDcwM1hoTkpiWmxGdw?oc=5",
+   "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObjdHUkcwWTl0Rnp3M1lUYURjVmpxcnZiVXZFUGU1dmtVeGdIeHg5Y3oxNXFqMjJZS3daZ1hza25HSC10cjJTb1RIZWh3ak5GVHcyZHRjUl9hVTFqMUduYVlGZ2FKSHFyeUZmMF8wZ0UtdFRvQzNGX1VaX3RiY2N0WGc0T0lMcERFcFJOWUdzTmN2UDhvWGhxWDNpak1NOWpsUC1EUHNYM052UQ?oc=5",
    "k": "Manşet Haber",
    "d": "04.12.2026"
   },
@@ -149,6 +143,12 @@
    "u": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPallWWEVSOFplTDZVZFZxa3VvRkRTUHk2eUJwcGI0VGJES2M1eTNqYlFvVC1DLTJBVWprcmlnd1JCUUpGNFk1LWlocnVDVVJ2Nm5Nb0Z5TFRwbXVOS2E3Um9VRGM4bTBkMzFNNC0wVDNuNEl2NjJVRzIzVnloMmNzbk4wWVJ5aTEtcnpDV0NrMzBscFE?oc=5",
    "k": "Haberci TV",
    "d": "04.12.2026"
+  },
+  {
+   "t": "MEB-AGS'de 4 soru iptal edildi! Sonuçlar yeniden açıklandı",
+   "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPb2Z3SV9OemxFY2gyQUpVZzRaRERWSTlBVWJSdkdESld5WGNWa2t0ZGlzSWZ4ZUxkOF95bVdaQ2lmS0t3d2dSekN1S203YjZjYjNhcFo0TUpFVHpMS1dXOTJwZHozVjlMb2ZTOTA5cG9qdm5HcEFzV21zckk0cUlIQ2UxVlg2QVhPbG1udy1ETGx3NGIzUmVyMDlrYTBIZ2c?oc=5",
+   "k": "Samsun Gazetesi",
+   "d": "04.12.2026"
   }
  ],
  "savci": [
@@ -157,6 +157,12 @@
    "u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPRXJhVjlYRVMtNVlGdTAxc0pvZ0UzMlk1MjZOUFA4RGJHb3BxVjUzSlRNWmdGZXI1RTBrVUdIMTFsSXBlZzVacGpCNW83VVhwQWtSVmRTbUVCY1phUU96WmJENDZ5SFdHNUlDdFN3NFJHM01nc3diUzRwNWFubUVsVk51ckMwc3FrMWtNMW5CeWV1aXJIYnhweklhd0tKbXJaNjBUVkxieDAzZDBqRDVnZHM1Vm9ZYXpZZm91SUdB?oc=5",
    "k": "Konya Hakimiyet Gazetesi",
    "d": "18.12.2026"
+  },
+  {
+   "t": "Hakimlik ve savcılık sınavı ne zaman yapılacak? 2026 Hakimlik ve savcılık sınavı başvuruları başladı mı?",
+   "u": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPcWZ5cG9Bb3ZzYmxsNnpsWHNzN2VUYVB4dzRaVWlqdVItVXh3ZFlzZHBZbTlScjJSMWVaUEhPREE0a2dnNWZBeHJjOHRQZ2FZakJ1bU0zdjBnbEx4NDcxQnJtVzZSRmRJWjY3Z0tpVU9SRlRiTFhRWUVPbXpUa0ZpM3REM0lTSklRODM3RVBtbG1Ta0RXdnRwM09NWjRHZHJJbUp0alVwTnJnLXdqRm0zRVVkRVpXSGYtLUFZR0VwUW5CX21sNldOWE5GeHktLTFlem1DX2ZuTFFhZHN4S2Rid0FB?oc=5",
+   "k": "Cumhuriyet",
+   "d": "17.12.2026"
   },
   {
    "t": "Hakimlik ve savcılık sınavı ne zaman? 2026 hakimlik ve savcılık sınav tarihi ve başvuruları belli oldu mu?",
@@ -295,13 +301,7 @@
    "u": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQUlhsNURYa2VNOS0tdWFDZWJmUlhzV0JldERiY182SG5JTGNkaGpZZnBKWXdpN01iZEZHRThXQUdzNExNbDJUNkgtQW8zeVlWRDJFLWRzQkJaalRTandTM084ZVpNS1hpWG9RQnZMWjJfYWtKbkJIYTdpSTRsYkhSUksxQmxqRVlnR18xeWc2eGFxUDJGNXo5RjdENW1LOTVJWTI2cGN6VnNZODVPMlN4Uk5lQVhkSEFmaTZpMjdrUzV2ZnBzU1BHdkd1ZnEwZXZMLVNadFQwa20?oc=5",
    "k": "Güneydoğu Ekspres",
    "d": "24.11.2026"
-  },
-  {
-   "t": "HAKİMLİK SAVCILIK SINAVI 2026: Hakimlik savcılık sınavı başvuruları başladı mı? ÖSYM sınav takvimi",
-   "u": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNU1BiandMRUpjQ3ZfSy1GUndqOXRtQ0lkb3NNRERCX3NDVjMzMk9CSWdfRHZYeEpmc3JXaW5CdmZkZGZpYmF3cERMMk1QVDhWX0VLUlNPTndpbzF0MXU4WkZ6aUVBYjYzWExBMkhmVkNFTk9xN2FzN2YzZGhiZWwzTm9wbmk5aU1RbHFFbVk4dDFnaDc4am1CTmg1OE95OUZxaDdkZndvNkJPby1Vbi1COG5qa0FlMXhnMFZfUVNyLWpjaVBWNTd1eXJoNVE?oc=5",
-   "k": "İstanbul Ticaret Gazetesi",
-   "d": "24.11.2026"
   }
  ],
- "guncellendi": "26.12.2026 17:08"
+ "guncellendi": "26.12.2026 21:49"
 }
