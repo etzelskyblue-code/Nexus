@@ -57,3 +57,15 @@ function breathe(){if(breath){clearInterval(breath);breath=null;$('orb').classNa
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){renewTasks();render()}});
 renewTasks();render();duration(me.focus);
 if(me.morning&&read('planned','')!==date()&&new Date().getHours()<15)setTimeout(()=>$('morning').hidden=false,3000);
+
+// Uygulama kilidi
+let appPin=read('appPin',null),hiddenAt=0;
+add('body','beforeend','<div id="appLock" hidden><div class="card"><h2>🔒 Çiğit kilitli</h2><input id="appPinEntry" type="password" inputmode="numeric" autocomplete="off" class="field" placeholder="PIN"><button class="btn" onclick="openApp()">Aç</button></div></div>');
+add('#pinBtn','beforebegin','<button class="btn secondary" id="appPinBtn" onclick="setAppPin()"></button> ');
+const lockLabel=()=>$('appPinBtn').textContent=appPin?'Uygulama kilidini kaldır':'Uygulamayı kilitle';
+const lockApp=()=>{if(appPin){$('appLock').hidden=false;document.activeElement?.blur()}};
+async function openApp(){if(await hash($('appPinEntry').value)!==appPin)return toast('PIN yanlış');$('appPinEntry').value='';$('appLock').hidden=true}
+async function setAppPin(){const v=prompt(appPin?'Kaldırmak için mevcut PIN':'Yeni PIN (en az 4 rakam). Unutursan uygulama açılamaz, önce yedek al.');if(v===null)return;if(appPin){if(await hash(v)!==appPin)return toast('PIN yanlış');appPin=null}else{if(!/^\d{4,}$/.test(v))return toast('En az 4 rakam gir');if(prompt('PIN\'i tekrar yaz')!==v)return toast('PIN\'ler eşleşmedi');appPin=await hash(v)}save('appPin',appPin);lockLabel();toast(appPin?'Uygulama kilitlendi':'Kilit kaldırıldı')}
+$('appPinEntry').addEventListener('keydown',e=>{if(e.key==='Enter')openApp()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(Date.now()-hiddenAt>30000)lockApp()});
+lockLabel();lockApp();
