@@ -25,12 +25,11 @@ const link=(u,inner,cls)=>/^https:\/\//.test(u)?`<a class="${cls}" href="${esc(u
 
 add('#home .hero','afterend','<div class="tracks" id="tracks"></div>');
 add('main','beforeend','<section class="page" id="career"><div class="muted">MESLEK REHBERİ</div><h1 id="careerTitle"></h1><div id="careerBody"></div></section><section class="page" id="news"><div class="muted">SINAV GÜNDEMİ</div><h1>Haberler<span class="gradient">.</span></h1><div class="presetRow" id="newsPick"></div><div id="newsBody"></div></section>');
-const tile=document.querySelector('#home .tiles button[onclick="go(\'tasks\')"]');
-tile.setAttribute('onclick','openNews()');tile.innerHTML='<div class="icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg></div>Sınav Haberleri';
-
 function chooseTrack(k){me.track=k;saveMe();go('career');render()}
 function useDate(){const s=TRACKS[track()].sinav;me.exam=s[0];me.examDate=s[1];saveMe();$('examName').value=s[0];$('examDate').value=s[1];render();toast(s[0]+' geri sayımı ana ekranda')}
-function openNews(){go('news');loadNews()}
+function openNews(){go('news')}
+// Alt menüden veya geri tuşuyla gelince de haberleri yenile
+const examGo=go;go=function(id,fromPop){examGo(id,fromPop);if(id==='news')loadNews()};
 function pickNews(k){me.track=k;saveMe();render()}
 async function loadNews(){if(loading)return;loading=true;drawNews();try{const r=await fetch(AUTO+'?t='+Math.floor(Date.now()/36e5),{cache:'no-store'});if(r.ok){const d=await r.json();if(d&&d.ags&&d.savci){auto=d;save('news',d)}}}catch{}loading=false;drawNews()}
 function drawNews(){const k=track()||'ags',item=n=>link(String(n.u),`<b>${esc(String(n.t))}</b><span class="muted">${esc(String(n.k||''))}${n.d?' · '+esc(String(n.d)):''}</span>`,'card newsItem'),list=Array.isArray(auto?.[k])?auto[k].slice(0,25):[];
