@@ -6,7 +6,7 @@ async function tx(mode,fn){const db=await dbp;return new Promise((ok,no)=>{const
 async function getAll(){return Promise.all((await tx('readonly',s=>s.getAll())).map(vault.unwrap))}
 async function writeRecords(list){await tx('readwrite',s=>{s.clear();list.forEach(m=>s.put(m))})}
 async function putMem(m){const r=await vault.wrap(m);await tx('readwrite',s=>s.put(r))}
-async function loadMems(){mems=(await getAll()).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);drawMems()}
+async function loadMems(){mems=(await getAll()).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);drawMems();render()}
 async function replaceMems(list){await writeRecords(await Promise.all(list.map(vault.wrap)))}
 
 async function shrink(file){const img=await createImageBitmap(file),k=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}
