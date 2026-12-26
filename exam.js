@@ -42,4 +42,6 @@ render=function(){examRender();const k=track();
  if(k){const t=TRACKS[k];$('careerTitle').innerHTML=`${t.ad}<span class="gradient">.</span>`;
   $('careerBody').className=k;$('careerBody').innerHTML=t.bilgi.map(b=>`<div class="card info"><b>${b[0]}</b><p>${b[1]}</p></div>`).join('')+`<button class="btn" onclick="useDate()">⏳ ${t.sinav[0]} geri sayımını ekle</button> <button class="btn secondary" onclick="openNews()">Haberler</button>`+sec('Resmi kaynaklar')+t.resmi.map(r=>link(r[1],`<b>${r[0]} ↗</b>`,'card newsItem')).join('')}
  drawNews()};
+// Sayaç ile Çiğo yan yana dursun
+const duo=document.createElement('div');duo.className='duo';$('examCard').before(duo);duo.append($('examCard'),$('pet'));
 render();

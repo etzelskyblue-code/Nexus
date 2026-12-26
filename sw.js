@@ -1,4 +1,4 @@
-const CACHE='cigit-v20';
+const CACHE='cigit-v21';
 const ASSETS=['./','./index.html','./extra.js','./memories.js','./profile.js','./study.js','./quotes.js','./nova.js','./app.js','./vault.js','./security.js','./zen.js','./notify.js','./exam.js','./privacy.html','./manifest.json','./icon-512.png','./icon-maskable-512.png','./icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&k!=='cigit-settings').map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

@@ -16,7 +16,25 @@ const QUOTES=[
 ['Başkasını yenen güçlüdür; kendini yenen ise kudretli.','Laozi'],
 ['Yontmayı bırakmazsan metal de taş da işlenir.','Xunzi'],
 ['Yaşamak için bir nedeni olan, hemen her nasıla katlanır.','Friedrich Nietzsche'],
-['Değerli olan her şey, nadir olduğu kadar zordur.','Baruch Spinoza']];
+['Değerli olan her şey, nadir olduğu kadar zordur.','Baruch Spinoza'],
+['Her günü ayrı bir hayat say.','Seneca'],
+['Yaşadığın sürece yaşamayı öğrenmeyi sürdür.','Seneca'],
+['Ateş altını, zorluk güçlü insanı sınar.','Seneca'],
+['Her işi hayatının son işiymiş gibi özenle yap.','Marcus Aurelius'],
+['Bir iş sana zor geliyor diye insan için imkânsız sanma.','Marcus Aurelius'],
+['Önünde binlerce yıl varmış gibi davranma.','Marcus Aurelius'],
+['Kendin için en iyisini istemeyi daha ne kadar erteleyeceksin?','Epiktetos'],
+['Her alışkanlık, tekrarlandıkça güçlenir.','Epiktetos'],
+['Bazı şeyler elimizdedir, bazıları değil. Gücünü elindekine ver.','Epiktetos'],
+['İyi bir başlangıç, işin yarısından fazlasıdır.','Aristoteles'],
+['Her işte en önemli şey başlangıçtır.','Platon'],
+['Karakter, insanın kaderidir.','Herakleitos'],
+['Düşünmeden öğrenmek boşunadır; öğrenmeden düşünmek tehlikelidir.','Konfüçyüs'],
+['Hata yapıp da düzeltmemek, asıl hata budur.','Konfüçyüs'],
+['Zor işe kolayken, büyük işe küçükken başla.','Laozi'],
+['Sonunda da başındaki kadar özenli ol; iş o zaman bozulmaz.','Laozi'],
+['Yavaş at da uzun yol alır, yeter ki yürümeyi bırakmasın.','Xunzi'],
+['Beni öldürmeyen şey güçlendirir.','Friedrich Nietzsche']];
 function quote(){const i=(read('quoteNo',Math.floor(Math.random()*QUOTES.length))+1)%QUOTES.length;save('quoteNo',i);const[q,who]=QUOTES[i],el=$('quoteText');el.textContent=q;$('quoteBy').textContent=who;const box=$('quoteBox');box.classList.remove('show');void box.offsetWidth;box.classList.add('show')}
 let leftAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)leftAt=Date.now();else if(leftAt&&Date.now()-leftAt>5000)quote()});
